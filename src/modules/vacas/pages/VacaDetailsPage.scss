@@ -1,0 +1,145 @@
+.vaca-details-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--color-background);
+
+  &__content {
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-secondary-light);
+    border-radius: 16px;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h1 {
+      margin-bottom: 0.75rem;
+      color: var(--color-primary);
+      font-size: 2rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  &__status {
+    max-width: 800px;
+    margin: var(--space-4) auto 0;
+  }
+
+  &__edit {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-5);
+  }
+
+  &__invite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+
+    .input-group {
+      flex: 1;
+      min-width: 200px;
+    }
+  }
+
+  &__aportes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-4);
+  }
+
+  &__image,
+  &__image-placeholder {
+    width: 100%;
+    height: 260px;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+  }
+
+  &__image {
+    object-fit: cover;
+  }
+
+  &__image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface-soft);
+    color: var(--color-primary);
+  }
+
+  &__section {
+    margin-bottom: 2rem;
+
+    h2 {
+      margin-bottom: 0.75rem;
+      color: var(--color-primary);
+      font-size: 1.25rem;
+    }
+
+    p,
+    li {
+      margin-bottom: 0.5rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+    }
+  }
+
+  &__amounts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+
+    p {
+      padding: 1rem;
+      background: var(--color-background);
+      border-radius: 8px;
+      color: var(--color-text);
+      font-weight: 600;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .vaca-details-page {
+    padding: 1.25rem;
+
+    &__content {
+      padding: 1.25rem;
+    }
+
+    &__header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__header h1 {
+      font-size: 1.5rem;
+    }
+
+    &__image,
+    &__image-placeholder {
+      height: 180px;
+    }
+  }
+}
