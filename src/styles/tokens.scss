@@ -1,0 +1,57 @@
+:root {
+  // Colores principales
+  --color-primary: #792D49;
+  --color-primary-dark: #602139;
+  --color-primary-light: #A94F70;
+
+  // Colores secundarios
+  --color-secondary: #D987A5;
+  --color-secondary-light: #F0C5D4;
+
+  // Fondos
+  --color-background: #FFF9F7;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F8E9EF;
+
+  // Textos
+  --color-text: #35232B;
+  --color-text-secondary: #806C75;
+  --color-text-light: #FFFFFF;
+
+  // Estados
+  --color-success: #39856A;
+  --color-warning: #E5A43B;
+  --color-error: #C94C5C;
+  --color-info: #5486B8;
+
+  // Tipografía
+  --font-family-base: 'Inter', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+
+  // Espaciados
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  // Bordes
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  // Sombras
+  --shadow-sm: 0 2px 6px rgba(121, 45, 73, 0.08);
+  --shadow-md: 0 4px 12px rgba(121, 45, 73, 0.12);
+
+  // Transiciones
+  --transition-base: 200ms ease-in-out;
+}
