@@ -23,6 +23,10 @@
   --color-warning: #E5A43B;
   --color-error: #C94C5C;
   --color-info: #5486B8;
+  --color-success-soft: #E5F3EC;
+  --color-warning-soft: #FFF3D9;
+  --color-warning-dark: #94620D;
+  --color-error-soft: #FBE8EA;
 
   // Tipografía
   --font-family-base: 'Inter', sans-serif;
@@ -51,6 +55,7 @@
   // Sombras
   --shadow-sm: 0 2px 6px rgba(121, 45, 73, 0.08);
   --shadow-md: 0 4px 12px rgba(121, 45, 73, 0.12);
+  --shadow-focus: 0 0 0 3px rgba(121, 45, 73, 0.1);
 
   // Transiciones
   --transition-base: 200ms ease-in-out;
