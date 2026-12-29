@@ -20,7 +20,7 @@ function App() {
         <div style={{ maxWidth: '350px', marginTop: '2rem' }}>
           <Input
             label="Nombre de la vaca"
-            placeholder="Ej. Viaje a la playa"
+            placeholder="Ej. Todos por una causa solidaria"
           />
         </div>
 
