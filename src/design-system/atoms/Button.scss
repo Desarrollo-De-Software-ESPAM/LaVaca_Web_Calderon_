@@ -16,6 +16,11 @@
     cursor: not-allowed;
   }
 
+  &:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
   &--primary {
     background-color: var(--color-primary);
     color: var(--color-text-light);
