@@ -1,0 +1,28 @@
+.progress-bar {
+  width: 100%;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  &__track {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    background-color: var(--color-surface-soft);
+    border-radius: var(--radius-full);
+  }
+
+  &__fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-base);
+  }
+}
