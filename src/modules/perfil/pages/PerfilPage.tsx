@@ -2,8 +2,9 @@ import { useState, type FormEvent } from 'react';
 
 import Button from '../../../design-system/atoms/Button';
 import FormField from '../../../design-system/molecules/FormField';
+import ImagePicker from '../../../design-system/molecules/ImagePicker';
 
-import FotoPerfil from '../components/FotoPerfil';
+import { prepararImagen } from '../../../core/services/imagen';
 
 import { actualizarPerfil } from '../services/perfil.service';
 import type { PerfilData } from '../services/perfil.service';
@@ -30,6 +31,17 @@ function PerfilPage({ user, onUpdate }: PerfilPageProps) {
 
   const cambiar = (campo: keyof PerfilData) => (valor: string) =>
     setDatos((actuales) => ({ ...actuales, [campo]: valor }));
+
+  const elegirFoto = async (archivo: File) => {
+    try {
+      setError('');
+      cambiar('photoUrl')(await prepararImagen(archivo, 256, 256));
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'No se pudo cargar la foto.',
+      );
+    }
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -71,11 +83,13 @@ function PerfilPage({ user, onUpdate }: PerfilPageProps) {
       </header>
 
       <form className="perfil-page__form" onSubmit={handleSubmit}>
-        <FotoPerfil
-          foto={datos.photoUrl}
-          inicial={user.name.charAt(0).toUpperCase()}
-          onChange={cambiar('photoUrl')}
-          onError={setError}
+        <ImagePicker
+          label="Foto de perfil"
+          shape="circle"
+          image={datos.photoUrl}
+          placeholder={user.name.charAt(0).toUpperCase()}
+          onSelect={(archivo) => void elegirFoto(archivo)}
+          onRemove={() => cambiar('photoUrl')('')}
         />
         <FormField
           label="Nombre"
