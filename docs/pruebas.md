@@ -1,6 +1,6 @@
 # Pruebas del frontend
 
-Realizadas el 29 de diciembre de 2026 contra la API de LaVaca en ejecución local, con Chrome automatizado y datos de ejemplo.
+Realizadas el 29 y 30 de diciembre de 2026 contra la API de LaVaca en ejecución local, con Chrome automatizado y datos de ejemplo.
 
 ## Diseño responsive
 
@@ -12,17 +12,24 @@ Se revisaron 12 vistas (inicio de sesión, registro, recuperar contraseña, mis 
 | Tablet | 600×960, 768×1024, 1024×768 (horizontal) | Correcto |
 | Computadora | 1280×800, 1920×1080 | Correcto |
 
+## Celular real y otros navegadores
+
+| Equipo | Navegador | Qué se comprobó | Resultado |
+|---|---|---|---|
+| Tecno Camon 20 | Chrome | Uso manual de la aplicación y subida de fotos | Correcto |
+| Computadora | Edge 159 (automatizado, 375×812) | Registro, sesión, perfil, colectas, aportes y apertura de amigos, notificaciones y reportes | Correcto |
+
 ## Flujos con la API
 
 | Módulo | Qué se comprobó | Resultado |
 |---|---|---|
 | `auth` | Registro, inicio y cierre de sesión, contraseña incorrecta, recuperar contraseña, recarga con F5 | Correcto |
-| `vacas` | Crear, ver, editar, compartir, invitar y cerrar | Correcto |
+| `vacas` | Crear, ver, editar, compartir, invitar y cerrar; subir, conservar y quitar la foto | Correcto |
 | `aportes` | Registrar, aprobar y rechazar; un participante no puede aprobar | Correcto |
 | `friends` | Buscar por correo, enviar, aceptar y rechazar; solicitud duplicada | Correcto |
 | `notifications` | Recibir avisos y marcarlos como leídos | Correcto |
 | `reports` | Metas por mes y mayor aportante | Correcto |
-| `perfil` | Editar los datos; correo ya registrado | Correcto |
+| `perfil` | Editar los datos; subir y quitar la foto; correo ya registrado | Correcto |
 | `administration` | Métricas, bloquear y desbloquear | Correcto con el rol simulado (la API no crea administradores) |
 
 ## Formularios y errores
@@ -31,14 +38,13 @@ Se revisaron 12 vistas (inicio de sesión, registro, recuperar contraseña, mis 
 |---|---|
 | Contraseñas distintas, contraseña corta o nombre vacío | Muestra el mensaje correspondiente |
 | Correo con formato inválido, monto negativo o fecha pasada | El formulario no se envía |
+| Archivo que no es una imagen | Avisa que no se pudo leer |
 | Backend apagado | Avisa que no hay conexión con la API |
 | Backend reiniciado | Regresa al inicio de sesión |
 | Vaca inexistente o ruta desconocida | Muestra un aviso o vuelve a «Mis vacas» |
 
 ## Pendiente
 
-- Probar en un celular real.
-- Probar en un segundo navegador.
 - Probar la administración con un administrador real.
 
 ## Evidencias
