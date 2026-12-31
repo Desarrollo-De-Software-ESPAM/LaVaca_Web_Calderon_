@@ -15,6 +15,9 @@
   }
 
   &__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--color-primary);
     font-size: var(--font-size-xl);
     font-weight: 700;
@@ -24,7 +27,7 @@
     display: flex;
     flex: 1;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
   &__item {
@@ -70,6 +73,36 @@
 
     &__user {
       margin-left: auto;
+    }
+  }
+
+  // En el celular el logo, el nombre y el botón caben en una sola fila.
+  @media (max-width: 480px) {
+    &__content {
+      gap: var(--space-2);
+    }
+
+    &__brand {
+      gap: var(--space-1);
+
+      .logo {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    &__user {
+      flex: 1 1 0;
+      justify-content: flex-end;
+      gap: var(--space-2);
+      min-width: 0;
+      line-height: 1.2;
+      text-align: right;
+
+      button {
+        flex-shrink: 0;
+        padding-inline: var(--space-3);
+      }
     }
   }
 }

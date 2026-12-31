@@ -1,3 +1,4 @@
+import Logo from '../atoms/Logo';
 import SearchBar from '../molecules/SearchBar';
 import './Header.scss';
 
@@ -11,9 +12,7 @@ function Header({ onSearch }: HeaderProps) {
       <div className="header__content">
 
         <div className="header__brand">
-          <div className="header__logo" aria-hidden="true">
-            LV
-          </div>
+          <Logo size={48} />
 
           <div className="header__identity">
             <p className="header__name">LaVaca</p>

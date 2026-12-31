@@ -1,0 +1,29 @@
+.logo {
+  flex-shrink: 0;
+
+  &__skin {
+    fill: var(--color-primary);
+  }
+
+  &__horns {
+    fill: var(--color-secondary);
+  }
+
+  &__snout {
+    fill: var(--color-secondary-light);
+  }
+
+  &__light {
+    fill: var(--color-surface);
+  }
+
+  &__coin {
+    fill: var(--color-warning);
+  }
+
+  &__coin-ring {
+    fill: none;
+    stroke: var(--color-warning-dark);
+    stroke-width: 2;
+  }
+}

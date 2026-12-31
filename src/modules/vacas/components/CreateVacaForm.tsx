@@ -1,9 +1,11 @@
 import { useState } from 'react';
 
 import FormField from '../../../design-system/molecules/FormField';
+import ImagePicker from '../../../design-system/molecules/ImagePicker';
 import Select from '../../../design-system/atoms/Select';
 import Textarea from '../../../design-system/atoms/Textarea';
 import Button from '../../../design-system/atoms/Button';
+import { prepararImagen } from '../../../core/services/imagen';
 import type { MetaMoneda, CrearVacaData, VacaMeta } from '../types/vaca.types';
 
 import './CreateVacaForm.scss';
@@ -41,9 +43,21 @@ function CreateVacaForm({
   const [fechaLimite, setFechaLimite] = useState(
     inicial?.fechaLimite ?? '',
   );
+  const [imagenes, setImagenes] = useState(inicial?.imagenes ?? []);
   const [fechaMinima] = useState(fechaDeHoy);
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(false);
+
+  const elegirFoto = async (archivo: File) => {
+    try {
+      setError('');
+      setImagenes([await prepararImagen(archivo, 800, 400)]);
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : 'No se pudo cargar la foto.',
+      );
+    }
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -62,6 +76,7 @@ function CreateVacaForm({
       await onSubmit({
         nombre: nombre.trim(),
         descripcion: descripcion.trim(),
+        imagenes,
         montoMeta: monto,
         moneda,
         fechaLimite,
@@ -80,6 +95,14 @@ function CreateVacaForm({
   return (
     <form className="create-vaca-form" onSubmit={handleSubmit}>
       <h2>{inicial ? 'Editar colecta' : 'Crear nueva colecta'}</h2>
+
+      <ImagePicker
+        label="Foto de la colecta"
+        image={imagenes[0]}
+        placeholder="Sin foto (opcional)"
+        onSelect={(archivo) => void elegirFoto(archivo)}
+        onRemove={() => setImagenes([])}
+      />
 
       <FormField
         label="Nombre de la colecta"

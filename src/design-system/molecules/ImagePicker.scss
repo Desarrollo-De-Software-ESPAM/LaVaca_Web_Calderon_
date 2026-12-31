@@ -1,0 +1,39 @@
+.image-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+
+  &__preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    object-fit: cover;
+
+    &--circle {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-primary);
+      color: var(--color-text-light);
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+    }
+
+    &--wide {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      border-radius: var(--radius-lg);
+      background-color: var(--color-surface-soft);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+}
