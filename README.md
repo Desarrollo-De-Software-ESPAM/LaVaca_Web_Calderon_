@@ -53,7 +53,7 @@ src/
 ├── styles/               tokens, reset y utilidades
 ├── design-system/
 │   ├── atoms/            Button, Input, Select, Textarea, Badge
-│   ├── molecules/        FormField, ProgressBar, SearchBar, StatusBadge
+│   ├── molecules/        FormField, ImagePicker, ProgressBar, SearchBar, StatusBadge
 │   ├── organisms/        Navigation, Header, VacaCard, AporteCard
 │   ├── templates/        AuthLayout, DashboardLayout, PageTemplate
 │   └── pages/            catálogo de componentes (solo en desarrollo)
@@ -70,7 +70,7 @@ src/
 | Módulo | Pantallas | Qué permite |
 |---|---|---|
 | `auth` | Inicio de sesión, registro, recuperar contraseña | Entrar, crear una cuenta y pedir una contraseña temporal |
-| `vacas` | Mis vacas, detalle de la vaca | Crear, editar, compartir y cerrar vacas; invitar participantes; ver el progreso y los aportes |
+| `vacas` | Mis vacas, detalle de la vaca | Crear vacas con foto, editarlas, compartirlas y cerrarlas; invitar participantes; ver el progreso y los aportes |
 | `aportes` | Aportaciones | Registrar aportes, y aprobarlos o rechazarlos si la vaca es propia |
 | `friends` | Mis amigos | Enviar solicitudes por correo o ID, aceptarlas y rechazarlas |
 | `notifications` | Notificaciones | Ver los avisos y marcarlos como leídos |
