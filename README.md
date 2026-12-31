@@ -75,7 +75,7 @@ src/
 | `friends` | Mis amigos | Enviar solicitudes por correo o ID, aceptarlas y rechazarlas |
 | `notifications` | Notificaciones | Ver los avisos y marcarlos como leídos |
 | `reports` | Reportes | Ver las metas por mes y el mayor aportante |
-| `perfil` | Mi perfil | Editar los datos personales |
+| `perfil` | Mi perfil | Editar los datos personales y subir una foto |
 | `administration` | Administración | Ver métricas y bloquear o desbloquear usuarios (solo administradores) |
 
 ## Pruebas
