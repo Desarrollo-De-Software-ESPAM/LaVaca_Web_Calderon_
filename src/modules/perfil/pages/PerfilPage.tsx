@@ -5,6 +5,7 @@ import FormField from '../../../design-system/molecules/FormField';
 import ImagePicker from '../../../design-system/molecules/ImagePicker';
 
 import { prepararImagen } from '../../../core/services/imagen';
+import { formatearId } from '../../../core/services/usuarios.service';
 
 import { actualizarPerfil } from '../services/perfil.service';
 import type { PerfilData } from '../services/perfil.service';
@@ -78,7 +79,7 @@ function PerfilPage({ user, onUpdate }: PerfilPageProps) {
       <header className="perfil-page__header">
         <h1>Mi perfil</h1>
         <p>
-          {user.name} {user.lastName} · ID {user.id}
+          {user.name} {user.lastName} · ID {formatearId(user.id)}
         </p>
       </header>
 

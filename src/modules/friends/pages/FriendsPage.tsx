@@ -14,6 +14,8 @@ import {
 
 import {
   buscarUsuarioPorCorreo,
+  formatearId,
+  leerId,
   nombreDe,
   obtenerNombresUsuarios,
 } from '../../../core/services/usuarios.service';
@@ -76,7 +78,7 @@ function FriendsPage({ usuarioId, onBack }: FriendsPageProps) {
       setError('');
       setMensaje('');
 
-      let receptorId = busqueda;
+      let receptorId = leerId(busqueda);
 
       if (busqueda.includes('@')) {
         const usuario = await buscarUsuarioPorCorreo(busqueda);
@@ -164,15 +166,15 @@ function FriendsPage({ usuarioId, onBack }: FriendsPageProps) {
         <h2>Agregar un amigo</h2>
 
         <p className="friends-page__hint">
-          Tu identificador es <strong>{usuarioId}</strong>. Compártelo, o
-          comparte tu correo, para que otras personas puedan agregarte.
+          Tu identificador es <strong>{formatearId(usuarioId)}</strong>.
+          Compártelo, o comparte tu correo, para que otras personas puedan agregarte.
         </p>
 
         <div className="friends-page__form">
           <Input
             id="nuevo-amigo"
             label="Correo o identificador del usuario"
-            placeholder="Ej. maria@correo.com"
+            placeholder="Ej. gina@correo.com o 0002"
             value={nuevoAmigoId}
             onChange={(event) => setNuevoAmigoId(event.target.value)}
           />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { leerId } from '../../../core/services/usuarios.service';
 import Button from '../../../design-system/atoms/Button';
 import Input from '../../../design-system/atoms/Input';
 import Select from '../../../design-system/atoms/Select';
@@ -50,10 +51,10 @@ function AdministrationPage() {
       setMensaje('');
 
       if (accion === 'bloquear') {
-        await bloquearUsuario(usuarioId.trim());
+        await bloquearUsuario(leerId(usuarioId));
         setMensaje('Usuario bloqueado correctamente.');
       } else {
-        await desbloquearUsuario(usuarioId.trim());
+        await desbloquearUsuario(leerId(usuarioId));
         setMensaje('Usuario desbloqueado correctamente.');
       }
 
@@ -190,7 +191,7 @@ function AdministrationPage() {
             min="1"
             value={usuarioId}
             onChange={(event) => setUsuarioId(event.target.value)}
-            placeholder="ID del usuario"
+            placeholder="Ej. 0002"
           />
 
           <Select
