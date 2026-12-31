@@ -10,17 +10,17 @@
   line-height: 1.5;
 
   &--success {
-    background-color: #E5F3EC;
+    background-color: var(--color-success-soft);
     color: var(--color-success);
   }
 
   &--warning {
-    background-color: #FFF3D9;
-    color: #94620D;
+    background-color: var(--color-warning-soft);
+    color: var(--color-warning-dark);
   }
 
   &--error {
-    background-color: #FBE8EA;
+    background-color: var(--color-error-soft);
     color: var(--color-error);
   }
 

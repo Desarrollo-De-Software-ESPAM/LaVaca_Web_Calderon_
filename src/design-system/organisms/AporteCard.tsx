@@ -23,6 +23,8 @@ interface Aporte {
 interface AporteCardProps {
   aporte: Aporte;
   moneda: MetaMoneda;
+  aportante?: string;
+  vacaNombre?: string;
   onApprove?: (aporteId: string) => void;
   onReject?: (aporteId: string) => void;
 }
@@ -59,6 +61,8 @@ function formatDate(date: string) {
 function AporteCard({
   aporte,
   moneda,
+  aportante,
+  vacaNombre,
   onApprove,
   onReject,
 }: AporteCardProps) {
@@ -81,6 +85,18 @@ function AporteCard({
       </div>
 
       <div className="aporte-card__details">
+        {vacaNombre && (
+          <p>
+            <strong>Vaca:</strong> {vacaNombre}
+          </p>
+        )}
+
+        {aportante && (
+          <p>
+            <strong>Aportó:</strong> {aportante}
+          </p>
+        )}
+
         <p>
           <strong>Método:</strong> {metodoLabels[aporte.metodo]}
         </p>

@@ -85,3 +85,13 @@
     width: min(100% - 1.5rem, 1200px);
   }
 }
+/* Mensajes de formularios */
+.form-error {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
+.form-success {
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+}

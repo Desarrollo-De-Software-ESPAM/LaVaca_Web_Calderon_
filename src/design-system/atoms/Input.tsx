@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes } from 'react';
 import './Input.scss';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -7,7 +7,8 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 function Input({ label, error, id, ...props }: InputProps) {
-  const inputId = id || props.name || 'input-field';
+  const autoId = useId();
+  const inputId = id ?? autoId;
 
   return (
     <div className="input-group">

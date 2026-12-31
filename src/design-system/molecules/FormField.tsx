@@ -9,6 +9,8 @@ interface FormFieldProps {
   value: string;
   error?: string;
   required?: boolean;
+  min?: string;
+  step?: string;
   onChange: (value: string) => void;
 }
 
@@ -20,6 +22,8 @@ function FormField({
   value,
   error,
   required = false,
+  min,
+  step,
   onChange,
 }: FormFieldProps) {
   return (
@@ -33,6 +37,8 @@ function FormField({
         onChange={(event) => onChange(event.target.value)}
         error={error}
         required={required}
+        min={min}
+        step={step}
       />
     </div>
   );
