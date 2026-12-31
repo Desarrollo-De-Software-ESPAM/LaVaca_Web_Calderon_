@@ -84,7 +84,7 @@ function RegisterPage({
         <FormField
           label="Nombre"
           name="name"
-          placeholder="Ej. María"
+          placeholder="Ej. Gina"
           value={name}
           onChange={setName}
           required
@@ -93,7 +93,7 @@ function RegisterPage({
         <FormField
           label="Apellido"
           name="lastName"
-          placeholder="Ej. Pérez"
+          placeholder="Ej. Calderón"
           value={lastName}
           onChange={setLastName}
           required
