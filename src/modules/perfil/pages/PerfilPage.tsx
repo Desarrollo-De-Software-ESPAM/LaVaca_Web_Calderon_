@@ -3,6 +3,8 @@ import { useState, type FormEvent } from 'react';
 import Button from '../../../design-system/atoms/Button';
 import FormField from '../../../design-system/molecules/FormField';
 
+import FotoPerfil from '../components/FotoPerfil';
+
 import { actualizarPerfil } from '../services/perfil.service';
 import type { PerfilData } from '../services/perfil.service';
 import type { AuthUser } from '../../auth/types/auth.types';
@@ -62,23 +64,19 @@ function PerfilPage({ user, onUpdate }: PerfilPageProps) {
   return (
     <main className="perfil-page">
       <header className="perfil-page__header">
-        {user.photoUrl ? (
-          <img className="perfil-page__photo" src={user.photoUrl} alt="" />
-        ) : (
-          <span className="perfil-page__photo" aria-hidden="true">
-            {user.name.charAt(0).toUpperCase()}
-          </span>
-        )}
-
-        <div>
-          <h1>Mi perfil</h1>
-          <p>
-            {user.name} {user.lastName} · ID {user.id}
-          </p>
-        </div>
+        <h1>Mi perfil</h1>
+        <p>
+          {user.name} {user.lastName} · ID {user.id}
+        </p>
       </header>
 
       <form className="perfil-page__form" onSubmit={handleSubmit}>
+        <FotoPerfil
+          foto={datos.photoUrl}
+          inicial={user.name.charAt(0).toUpperCase()}
+          onChange={cambiar('photoUrl')}
+          onError={setError}
+        />
         <FormField
           label="Nombre"
           name="name"
@@ -107,14 +105,6 @@ function PerfilPage({ user, onUpdate }: PerfilPageProps) {
           value={datos.email}
           onChange={cambiar('email')}
           required
-        />
-        <FormField
-          label="Enlace de tu foto (opcional)"
-          name="photoUrl"
-          type="url"
-          placeholder="https://..."
-          value={datos.photoUrl}
-          onChange={cambiar('photoUrl')}
         />
 
         {error && (
