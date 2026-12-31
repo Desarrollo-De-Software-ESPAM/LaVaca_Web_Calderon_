@@ -1,4 +1,5 @@
 import Button from '../atoms/Button';
+import Logo from '../atoms/Logo';
 import './Navigation.scss';
 
 export interface NavigationItem<T extends string> {
@@ -24,7 +25,10 @@ function Navigation<T extends string>({
   return (
     <header className="navigation">
       <div className="navigation__content">
-        <p className="navigation__brand">LaVaca</p>
+        <p className="navigation__brand">
+          <Logo size={36} />
+          LaVaca
+        </p>
 
         <nav className="navigation__items" aria-label="Navegación principal">
           {items.map((item) => (

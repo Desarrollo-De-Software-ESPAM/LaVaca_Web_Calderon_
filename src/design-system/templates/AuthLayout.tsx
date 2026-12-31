@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import Logo from '../atoms/Logo';
+
 import './AuthLayout.scss';
 
 interface AuthLayoutProps {
@@ -14,6 +16,7 @@ function AuthLayout({ title, description, children, footer }: AuthLayoutProps) {
     <main className="auth-layout">
       <section className="auth-layout__card">
         <div className="auth-layout__header">
+          <Logo size={88} />
           <h1>LaVaca</h1>
           <p>Juntos hacemos realidad nuestras metas.</p>
         </div>
