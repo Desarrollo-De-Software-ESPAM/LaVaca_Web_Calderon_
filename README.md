@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" alt="Logo de LaVaca" width="96">
+
 # LaVaca Web
 
 Frontend de **LaVaca**, una aplicación para juntar dinero entre varias personas: se crea una vaca (colecta), se invita a los amigos, cada quien registra su aporte y quien la creó lo aprueba.
@@ -52,7 +54,7 @@ src/
 ├── core/                 rutas, sesión y conexión a la API
 ├── styles/               tokens, reset y utilidades
 ├── design-system/
-│   ├── atoms/            Button, Input, Select, Textarea, Badge
+│   ├── atoms/            Button, Input, Select, Textarea, Badge, Logo
 │   ├── molecules/        FormField, ImagePicker, ProgressBar, SearchBar, StatusBadge
 │   ├── organisms/        Navigation, Header, VacaCard, AporteCard
 │   ├── templates/        AuthLayout, DashboardLayout, PageTemplate
